@@ -1,0 +1,13 @@
+/* Dashboard: stats, budget progress, donut, income vs expenses, recent transactions */
+function render(){const ms=months();const cur=$('month').value||ms[ms.length-1];$('month').innerHTML=ms.slice().reverse().map(m=>`<option value="${m}" ${m==cur?'selected':''}>${new Date(m+'-15').toLocaleString('en',{month:'long',year:'numeric'})}</option>`).join('');
+const tx=inM(cur),inc=sum(tx.filter(t=>t.type=='income')),ex=sum(tx.filter(t=>t.type=='expense')),tot=sum(S.tx.filter(t=>t.type=='income'))-sum(S.tx.filter(t=>t.type=='expense'));
+$('stats').innerHTML=[['Monthly income',inc],['Monthly expenses',ex],['Remaining balance',inc-ex,1],['Total savings',S.goals.reduce((a,g)=>a+g.saved,0)]].map(s=>`<div class="stat ${s[2]?'hl':''}"><small>${s[0]}</small><b>${$$(s[1])}</b></div>`).join('');
+const spent={};tx.filter(t=>t.type=='expense').forEach(t=>spent[t.cat]=(spent[t.cat]||0)+t.amt);const tb=Object.values(S.budgets).reduce((a,b)=>a+b,0);
+$('mprog').innerHTML=`<div class="row"><b>${$$(ex)} of ${$$(tb)} planned</b><span>${tb?Math.round(ex/tb*100):0}%</span></div>${bw(ex,tb)}<div style="margin-top:18px">${Object.keys(S.budgets).map(c=>{const s=spent[c]||0,b=S.budgets[c];return `<div class="row"><span>${c}</span><span>${$$(s)} / ${$$(b)}</span></div>${bw(s,b)}<div style="height:10px"></div>`}).join('')}</div>`;
+const cs=Object.entries(spent).sort((a,b)=>b[1]-a[1]);let acc=0;const g=cs.map((c,i)=>{const a=acc;acc+=c[1]/(ex||1)*100;return `${COL[i%8]} ${a}% ${acc}%`});
+$('donut').style.background=cs.length?`conic-gradient(${g.join(',')})`:'var(--line)';$('legend').innerHTML=cs.length?cs.map((c,i)=>`<span><i style="background:${COL[i%8]}"></i>${c[0]} ${$$(c[1])}</span>`).join(''):'<span class="empty">No expenses this month.</span>';
+const last=ms.slice(-6),mx=Math.max(1,...last.map(m=>Math.max(sum(inM(m).filter(t=>t.type=='income')),sum(inM(m).filter(t=>t.type=='expense')))));
+$('ive').innerHTML=last.map(m=>{const a=sum(inM(m).filter(t=>t.type=='income')),b=sum(inM(m).filter(t=>t.type=='expense'));return `<div><div class="bs"><i title="Income ${$$(a)}" style="height:${a/mx*100}%;background:var(--ink)"></i><i title="Expenses ${$$(b)}" style="height:${b/mx*100}%;background:var(--o)"></i></div>${MN(m)}</div>`}).join('');
+const rc=S.tx.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+$('recent').innerHTML=rc.length?rc.map(t=>`<div class="row"><span>${esc(t.desc||t.cat)} <small style="color:var(--mute)">${t.date}</small></span><span class="${t.type=='income'?'inc':'exp'}">${t.type=='income'?'+':'−'}${$$(t.amt)}</span></div>`).join(''):'<p class="empty">Nothing yet. Add your first transaction below.</p>';
+table();budgets();goals();reports(ms);}

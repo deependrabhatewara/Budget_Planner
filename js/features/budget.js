@@ -1,0 +1,4 @@
+/* Budget: category limits and spending warnings */
+function budgets(){const m=$('month').value,sp={};inM(m).filter(t=>t.type=='expense').forEach(t=>sp[t.cat]=(sp[t.cat]||0)+t.amt);
+$('bl').innerHTML=ECATS.map(c=>{const b=S.budgets[c]||0,s=sp[c]||0,left=b-s,p=b?s/b:0;return `<div class="row"><b>${c}</b><span><input type="number" min="0" value="${b||''}" placeholder="Limit" style="width:90px;padding:6px 8px" onchange="setB('${c}',this.value)"></span></div>${bw(s,b)}<div class="row" style="font-size:12px;margin-top:4px;color:${p>1?'#c8102e':'var(--mute)'}"><span>${$$(s)} spent</span><span>${!b?'No limit set':left<0?'Over by '+$$(-left):p>=.8?'Careful: '+$$(left)+' left':$$(left)+' left'}</span></div><div style="height:8px"></div>`}).join('')}
+function setB(c,v){v=parseFloat(v);if(v>0)S.budgets[c]=v;else delete S.budgets[c];save();render()}

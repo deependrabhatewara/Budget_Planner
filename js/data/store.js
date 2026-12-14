@@ -1,0 +1,5 @@
+/* Data store: app state, sample data, load/save (localStorage) */
+let S,editId=null,rep='summary';
+const seed=()=>{const t=[];const m=['2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];let id=1;m.forEach((k,i)=>{t.push({id:id++,type:'income',cat:'Salary',amt:65000,date:k+'-01',desc:'Monthly salary'});if(i%2)t.push({id:id++,type:'income',cat:'Freelance',amt:8000+i*1000,date:k+'-12',desc:'Side project'});[['Housing',18000,'Rent'],['Food',7000+i*300,'Groceries'],['Transport',2500+i*100,'Fuel & transit'],['Bills',4000,'Utilities'],['Fun',2000+i*400,'Weekend out'],['Shopping',1500+i*600,'Clothes']].forEach(e=>t.push({id:id++,type:'expense',cat:e[0],amt:e[1],date:k+'-'+(5+t.length%20+'').padStart(2,'0'),desc:e[2]}))});return{tx:t,budgets:{Housing:20000,Food:9000,Transport:4000,Bills:5000,Fun:4000,Shopping:4000},goals:[{id:1,name:'Emergency fund',target:100000,saved:42000,date:'2027-06-30'},{id:2,name:'Trip to Japan',target:150000,saved:45000,date:'2027-03-15'}],nid:id}};
+try{S=JSON.parse(localStorage.getItem('bw2'))}catch(e){}if(!S||!S.tx)S=seed();
+const save=()=>{try{localStorage.setItem('bw2',JSON.stringify(S))}catch(e){}};

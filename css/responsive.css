@@ -1,0 +1,4 @@
+/* Responsive and accessibility rules */
+@media(max-width:900px){.hero,.grid2,.fcols{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.hero .r{min-height:300px}}
+@media(max-width:640px){nav{display:none;position:absolute;top:56px;left:0;right:0;background:var(--o);flex-direction:column;padding:16px 28px;gap:14px}nav.open{display:flex}.burger{display:block}.tab{display:none}.cards{grid-template-columns:1fr}section{padding:60px 5vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

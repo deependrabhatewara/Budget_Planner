@@ -1,0 +1,19 @@
+/* Layout: header, navigation, hero, sections, band, marquee, footer */
+header{position:sticky;top:0;z-index:20;background:var(--o);display:flex;align-items:center;justify-content:space-between;padding:10px 28px;height:56px}
+header a{color:var(--k);text-decoration:none;font-size:12px}
+.logo{font-size:15px}.tab{position:absolute;left:50%;top:0;transform:translateX(-50%);background:var(--k);color:#fff!important;padding:17px 34px 14px;border-radius:0 0 18px 18px;font-size:12px;transition:padding .2s}.tab:hover{padding-bottom:20px}
+nav{display:flex;gap:26px}nav a:hover{text-decoration:underline}
+.burger{display:none;background:none;border:0;font-size:24px;color:var(--k);cursor:pointer}
+section{padding:90px 6vw}
+.hero{display:grid;grid-template-columns:1fr 1fr;padding:0;min-height:560px}
+.hero .l{padding:70px 5vw;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(44px,6.5vw,92px)}.hero p{max-width:430px;color:var(--mute)}
+.hero .r{background:#d9d4cf;position:relative;overflow:hidden;min-height:340px}
+.coin{position:absolute;border-radius:50%;background:var(--k)}
+.band{background:var(--k);color:#F8F3EF;text-align:center;padding:110px 6vw}.band h2{color:var(--o);max-width:900px;margin:0 auto 24px}.band p{max-width:560px;margin:0 auto 32px;opacity:.75}
+.marq{background:var(--o);color:var(--k);overflow:hidden;white-space:nowrap;padding:12px 0;font-size:12px}.marq span{display:inline-block;animation:m 30s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+footer{background:var(--k);color:#F8F3EF;padding:60px 6vw 28px}
+.word{font:800 clamp(48px,15vw,230px)/1 'Inter Tight';letter-spacing:-.04em;text-align:center;margin-bottom:50px}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;font-size:13px}.fcols a{color:#F8F3EF;display:block;text-decoration:none;margin-top:6px;opacity:.8}.fcols a:hover{opacity:1;color:var(--o)}.fcols h4{font:700 12px 'Unbounded';margin-bottom:8px}
+.copy{border-top:1px solid #333;margin-top:40px;padding-top:18px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.7}
+#features>h2,#transactions>h2,#reports>h2{color:#0A0A0A}

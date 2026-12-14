@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BUDGETWISE – Personal Budget Planner</title>
+<meta name="claude:search" content="BUDGETWISE is a personal budget planner. Track income and expenses, set category budgets and savings goals, and see charts and reports. Bold orange, black and cream design. Similar to a money tracker or expense manager app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter+Tight:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/responsive.css"></head><body>
+<header><a href="#home" class="logo wide">Budgetwise</a><a href="#dashboard" class="tab wide">Get started</a>
+<nav id="nav" class="wide"><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#transactions">Transactions</a><a href="#budget">Budget</a><a href="#reports">Reports</a></nav><button class="burger" aria-label="Menu" onclick="nav.classList.toggle('open')">☰</button></header>
+
+<section class="hero" id="home"><div class="l"><h1>Take Control of Your Money.</h1><p>Plan smarter, track your spending, and build a better financial future with one simple budget planner.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn o" href="#dashboard">Start planning</a><a class="btn ghost" href="#features">Explore features</a></div></div>
+<div class="r" aria-hidden="true"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;position:absolute;inset:0"><rect width="400" height="400" fill="#cfc9c3"/><rect x="40" y="250" width="320" height="170" fill="#b9b3ad" transform="rotate(-8 200 300)"/><g transform="rotate(-8 200 300)"><rect x="70" y="200" width="60" height="120" rx="8" fill="#080808"/><rect x="150" y="150" width="60" height="170" rx="8" fill="#FF4B00"/><rect x="230" y="95" width="60" height="225" rx="8" fill="#080808"/></g><circle cx="300" cy="90" r="52" fill="#FF4B00"/><circle cx="300" cy="90" r="36" fill="none" stroke="#080808" stroke-width="5"/><text x="300" y="104" font-size="38" font-weight="800" text-anchor="middle" fill="#080808" font-family="Inter Tight">₹</text><path d="M30 120 Q120 40 200 90" stroke="#FF4B00" stroke-width="14" fill="none" stroke-linecap="round"/></svg></div></section>
+
+<section id="features" style="background:#ece5de"><h2>Everything your budget needs</h2><div class="cards" id="fcards"></div></section>
+
+<section id="dashboard"><h2>Your Dashboard</h2>
+<div class="ctl"><select id="month" aria-label="Month"></select></div>
+<div class="stats" id="stats"></div>
+<div class="grid2"><div class="panel"><h3>Monthly budget progress</h3><div id="mprog"></div></div><div class="panel"><h3>Expense breakdown</h3><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div></div>
+<div class="grid2"><div class="panel"><h3>Income vs. expenses</h3><div class="chart" id="ive"></div></div><div class="panel"><h3>Recent transactions</h3><div id="recent"></div></div></div></section>
+
+<section id="transactions" style="background:#ece5de"><h2>Transactions</h2>
+<div class="panel" style="margin-bottom:14px"><h3 id="fh">Add transaction</h3>
+<div class="ctl"><select id="ft" aria-label="Type"><option value="expense">Expense</option><option value="income">Income</option></select><select id="fc" aria-label="Category"></select><input id="fa" type="number" min="0" step="0.01" placeholder="Amount"><input id="fd" type="date" aria-label="Date"><input id="fn" placeholder="Description" style="flex:1;min-width:160px"><button class="btn" id="fs">Add</button><button class="btn ghost" id="fx" hidden>Cancel</button></div></div>
+<div class="panel"><h3>History</h3><div class="ctl"><select id="xt"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select><select id="xc"></select><input id="xf" type="date" aria-label="From"><input id="xu" type="date" aria-label="To"></div><div class="tw" id="tbl"></div></div></section>
+
+<section id="budget"><h2>Budget &amp; Savings</h2>
+<div class="grid2"><div class="panel"><h3>Category budgets</h3><p style="font-size:13px;color:var(--mute);margin-bottom:14px">Monthly limits. Bars turn amber at 80% and red when exceeded.</p><div id="bl"></div></div>
+<div class="panel"><h3>Savings goals</h3><div class="ctl"><input id="gn" placeholder="Goal name" style="flex:1"><input id="gt" type="number" min="1" placeholder="Target"><input id="gd" type="date" aria-label="Target date"><button class="btn sm" id="ga">Add goal</button></div><div id="gl"></div></div></div></section>
+
+<section id="reports" style="background:#ece5de"><h2>Reports</h2><div class="tabs" id="rt"></div><div class="grid2"><div class="panel"><h3 id="rh">Monthly summary</h3><div id="rs"></div></div><div class="panel"><h3>Savings growth</h3><div class="chart" id="sg"></div></div></div></section>
+
+<div class="band"><h2>Small habits, big savings.</h2><p>Every dollar you plan has a job. Start tracking today and watch your balance grow.</p><a class="btn o" href="#transactions">Add a transaction</a></div>
+<div class="marq wide"><span id="mq"></span></div>
+<footer><div class="word">BUDGETWISE</div><div class="fcols"><div><b class="wide" style="font-size:14px">Budgetwise</b><p style="opacity:.7;margin-top:8px">Your data stays in this browser. Nothing is sent to a server.</p></div>
+<div><h4>Navigate</h4><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#transactions">Transactions</a><a href="#budget">Budget</a><a href="#reports">Reports</a></div>
+<div><h4>Company</h4><a href="#home">About Us</a><a href="#home">Contact</a></div><div><h4>Legal</h4><a href="#home">Privacy Policy</a><a href="#home">Terms and Conditions</a></div></div>
+<div class="copy"><span>© 2026 Budgetwise. All rights reserved.</span><button class="theme" style="color:#F8F3EF" id="th">Toggle theme</button></div><p style="text-align:center;margin-top:28px;font-size:14px">Made with <span style="color:#ff2d2d" aria-label="love">❤️</span> by Ayushi Sharma, Arpita Katare, Avanee Vishwakarma and Deependra Bhatewara</p></footer>
+<div class="toast" id="toast"></div>
+<script src="js/config/constants.js"></script>
+<script src="js/data/store.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/features/dashboard.js"></script>
+<script src="js/features/transactions.js"></script>
+<script src="js/features/budget.js"></script>
+<script src="js/features/goals.js"></script>
+<script src="js/features/reports.js"></script>
+<script src="js/main.js"></script></body></html>
